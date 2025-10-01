@@ -1,9 +1,7 @@
 ﻿using BaCon;
-using mBuilding.Scripts.Game.Gameplay.Commands;
 using mBuilding.Scripts.Game.Gameplay.Root.View;
 using mBuilding.Scripts.Game.Gameplay.Services;
 using mBuilding.Scripts.Game.State;
-using mBuilding.Scripts.Game.State.cmd;
 using ObservableCollections;
 using R3;
 using UnityEngine;
@@ -13,6 +11,7 @@ namespace mBuilding.Scripts.Game.Gameplay.Root
     public class GameplayEntryPoint : MonoBehaviour
     {
         [SerializeField] private UIGameplayRootBinder _sceneUIRootPrefab;
+        [SerializeField] private WorldGameplayRootBinder _worldRootBinder;
          
         public Observable<GameplayExitParams> Run(DIContainer gameplayContainer, GameplayEnterParams enterParams)
         {
@@ -40,8 +39,8 @@ namespace mBuilding.Scripts.Game.Gameplay.Root
             buildingService.PlaceBuildings("MINE", GetRandomPosition());
             
             //TEST
+            _worldRootBinder.Bind(gameplayViewModelsContainer.Resolve<WorldGameplayRootViewModel>());
             gameplayViewModelsContainer.Resolve<UIGameplayRootViewModel>();
-            gameplayViewModelsContainer.Resolve<WorldGameplayRootViewModel>();
             
             var uiRoot = gameplayContainer.Resolve<UIRootView>();
             var uiScene = Instantiate(_sceneUIRootPrefab);
